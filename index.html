@@ -1,0 +1,116 @@
+<head>
+<title>XO Game</title>
+<style>
+body{
+    font-family: Arial;
+    text-align:center;
+    background:#f2f2f2;
+}
+
+h1{
+    margin-top:20px;
+}
+
+.board{
+    width:300px;
+    margin:20px auto;
+    display:grid;
+    grid-template-columns:repeat(3,100px);
+}
+
+.cell{
+    width:100px;
+    height:100px;
+    border:2px solid black;
+    font-size:40px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    background:white;
+}
+
+button{
+    padding:10px 20px;
+    font-size:16px;
+    margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>XO Game</h1>
+<h3 id="status">Player X Turn</h3>
+
+<div class="board">
+<div class="cell" onclick="play(this,0)"></div>
+<div class="cell" onclick="play(this,1)"></div>
+<div class="cell" onclick="play(this,2)"></div>
+<div class="cell" onclick="play(this,3)"></div>
+<div class="cell" onclick="play(this,4)"></div>
+<div class="cell" onclick="play(this,5)"></div>
+<div class="cell" onclick="play(this,6)"></div>
+<div class="cell" onclick="play(this,7)"></div>
+<div class="cell" onclick="play(this,8)"></div>
+</div>
+
+<button onclick="resetGame()">Restart</button>
+
+<script>
+let board = ["","","","","","","","",""];
+let player = "X";
+let gameOver = false;
+
+const winPatterns = [
+[0,1,2],
+[3,4,5],
+[6,7,8],
+[0,3,6],
+[1,4,7],
+[2,5,8],
+[0,4,8],
+[2,4,6]
+];
+
+function play(cell,index){
+if(board[index] !== "" || gameOver) return;
+
+board[index] = player;
+cell.innerText = player;
+
+checkWinner();
+
+player = player === "X" ? "O" : "X";
+document.getElementById("status").innerText = "Player " + player + " Turn";
+}
+
+function checkWinner(){
+for(let pattern of winPatterns){
+let [a,b,c] = pattern;
+
+if(board[a] && board[a] === board[b] && board[a] === board[c]){
+document.getElementById("status").innerText = "Player " + board[a] + " Wins!";
+gameOver = true;
+return;
+}
+}
+
+if(!board.includes("")){
+document.getElementById("status").innerText = "Draw!";
+gameOver = true;
+}
+}
+
+function resetGame(){
+board = ["","","","","","","","",""];
+player = "X";
+gameOver = false;
+
+document.querySelectorAll(".cell").forEach(cell => cell.innerText="");
+document.getElementById("status").innerText = "Player X Turn";
+}
+</script>
+
+</body>
+</html>
